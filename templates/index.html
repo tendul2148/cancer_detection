@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Cancer Diagnostic Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i data-lucide="shield-alert" class="logo-icon"></i>
+                <span class="logo-text">ScanGuard AI</span>
+            </div>
+            <h1>Skin Lesion Diagnostic Assistant</h1>
+            <p class="subtitle">EfficientNetV2-powered screening tool for common pigmented skin lesions.</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Upload Side -->
+            <section class="card upload-card">
+                <div class="card-header">
+                    <i data-lucide="image-plus"></i>
+                    <h2>Analyze Lesion Image</h2>
+                </div>
+                
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="file-input" accept="image/*" class="file-input">
+                    <div class="upload-prompt" id="upload-prompt">
+                        <i data-lucide="cloud-upload" class="upload-icon"></i>
+                        <p class="drag-text">Drag and drop lesion image here</p>
+                        <p class="or-text">or</p>
+                        <button class="btn btn-primary" type="button" id="browse-btn">Browse Files</button>
+                        <span class="file-support">Supports JPG, PNG, WEBP up to 5MB</span>
+                    </div>
+                    <div class="preview-container hidden" id="preview-container">
+                        <img id="image-preview" src="#" alt="Lesion Preview" class="image-preview">
+                        <button class="btn-clear" type="button" id="clear-btn" title="Remove image">
+                            <i data-lucide="x"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button class="btn btn-success w-full" id="diagnose-btn" disabled>
+                        <i data-lucide="activity"></i>
+                        <span>Start Diagnostic Scan</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Side -->
+            <section class="card results-card" id="results-card">
+                <div class="card-header">
+                    <i data-lucide="activity-square"></i>
+                    <h2>Diagnostic Analysis</h2>
+                </div>
+
+                <!-- Initial Idle State -->
+                <div class="idle-state" id="idle-state">
+                    <i data-lucide="fingerprint" class="idle-icon"></i>
+                    <p>Awaiting upload. Press "Start Diagnostic Scan" once an image is loaded to generate prediction matrices.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state hidden" id="loading-state">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Analyzing image matrices...</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Results Output State -->
+                <div class="results-container hidden" id="results-container">
+                    <!-- Top Match Badge/Highlight -->
+                    <div class="primary-result" id="primary-result-card">
+                        <div class="severity-badge" id="primary-severity">
+                            <i data-lucide="alert-triangle"></i>
+                            <span id="severity-text">Danger</span>
+                        </div>
+                        <h3 id="primary-label">Melanoma</h3>
+                        <div class="confidence-meter-container">
+                            <div class="confidence-label">
+                                <span>Confidence Score</span>
+                                <span id="primary-confidence">87.5%</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-fill" id="primary-confidence-bar"></div>
+                            </div>
+                        </div>
+                        <p class="description-text" id="primary-description">
+                            Description goes here.
+                        </p>
+                    </div>
+
+                    <!-- Detailed Probabilities List -->
+                    <div class="other-matches">
+                        <h4>Class Prediction Breakdown</h4>
+                        <div class="matches-list" id="prediction-list">
+                            <!-- JS populated -->
+                        </div>
+                    </div>
+
+                    <!-- Medical Disclaimer Alert -->
+                    <div class="alert alert-info">
+                        <i data-lucide="info" class="alert-icon"></i>
+                        <p class="alert-text"><strong>Disclaimer:</strong> This tool is an experimental AI classifier and does not substitute professional medical advice. Always consult a dermatologist for any suspicious skin changes.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>HAM10000 Skin Lesion Diagnostic Classifier &bull; EfficientNetV2 Deep Learning Pipeline</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
